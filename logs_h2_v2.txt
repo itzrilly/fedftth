@@ -1,0 +1,30 @@
+  [IID] graine 0 terminee en 7394s
+  [IID] graine 1 terminee en 2552s
+  [IID] graine 2 terminee en 2571s
+WARNING:tensorflow:5 out of the last 15 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x1258e4d60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 17 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x1258e63e0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  [non-IID (alpha=0.5)] graine 0 terminee en 2587s
+  [non-IID (alpha=0.5)] graine 1 terminee en 2531s
+  [non-IID (alpha=0.5)] graine 2 terminee en 2543s
+
+>>> results/tableau_h2_v2.csv
+  modele           partition configuration  f1_moy  f1_ect  precision_moy  precision_ect  rappel_moy  rappel_ect  auc_roc_moy  auc_roc_ect  n_graines  auc_par_client_moy  f1_par_client_moy
+dense_ae                 IID    centralise  0.3992  0.0335         0.5411         0.0213      0.3168      0.0353       0.7124       0.0120          3              0.7487             0.3987
+dense_ae                 IID         local  0.3765  0.0222         0.4856         0.0281      0.3078      0.0213       0.6804       0.0146          3              0.7113             0.3757
+dense_ae                 IID        fedavg  0.3913  0.0389         0.5372         0.0263      0.3085      0.0399       0.7026       0.0027          3              0.7398             0.3910
+dense_ae                 IID       fedprox  0.3810  0.0151         0.5340         0.0111      0.2963      0.0149       0.6952       0.0054          3              0.7345             0.3807
+dense_ae non-IID (alpha=0.5)    centralise  0.4445  0.0092         0.5115         0.0286      0.3950      0.0227       0.6649       0.0114          3              0.7392             0.4200
+dense_ae non-IID (alpha=0.5)         local  0.3812  0.0107         0.4535         0.0134      0.3300      0.0226       0.6528       0.0119          3              0.7177             0.3541
+dense_ae non-IID (alpha=0.5)        fedavg  0.4439  0.0132         0.5075         0.0209      0.3971      0.0327       0.6661       0.0144          3              0.7424             0.4176
+dense_ae non-IID (alpha=0.5)       fedprox  0.4386  0.0034         0.5070         0.0336      0.3891      0.0231       0.6647       0.0114          3              0.7373             0.4075
+
+--- H2 ---
+  IID
+    fedavg   ecart au centralise  +0.8 pts | gain sur le local  +1.5 pts
+    fedprox  ecart au centralise  +1.8 pts | gain sur le local  +0.5 pts
+  non-IID (alpha=0.5)
+    fedavg   ecart au centralise  +0.1 pts | gain sur le local  +6.3 pts
+    fedprox  ecart au centralise  +0.6 pts | gain sur le local  +5.7 pts
+
+  Criteres (III.4.4) : ecart au centralise < 5 pts en IID,
+  < 10 pts en non-IID ; gain sur le purement local > 5 pts.

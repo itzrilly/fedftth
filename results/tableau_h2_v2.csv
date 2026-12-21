@@ -1,0 +1,9 @@
+modele,partition,configuration,f1_moy,f1_ect,precision_moy,precision_ect,rappel_moy,rappel_ect,auc_roc_moy,auc_roc_ect,n_graines,auc_par_client_moy,f1_par_client_moy
+dense_ae,IID,centralise,0.3992,0.0335,0.5411,0.0213,0.3168,0.0353,0.7124,0.012,3,0.7487,0.3987
+dense_ae,IID,local,0.3765,0.0222,0.4856,0.0281,0.3078,0.0213,0.6804,0.0146,3,0.7113,0.3757
+dense_ae,IID,fedavg,0.3913,0.0389,0.5372,0.0263,0.3085,0.0399,0.7026,0.0027,3,0.7398,0.391
+dense_ae,IID,fedprox,0.381,0.0151,0.534,0.0111,0.2963,0.0149,0.6952,0.0054,3,0.7345,0.3807
+dense_ae,non-IID (alpha=0.5),centralise,0.4445,0.0092,0.5115,0.0286,0.395,0.0227,0.6649,0.0114,3,0.7392,0.42
+dense_ae,non-IID (alpha=0.5),local,0.3812,0.0107,0.4535,0.0134,0.33,0.0226,0.6528,0.0119,3,0.7177,0.3541
+dense_ae,non-IID (alpha=0.5),fedavg,0.4439,0.0132,0.5075,0.0209,0.3971,0.0327,0.6661,0.0144,3,0.7424,0.4176
+dense_ae,non-IID (alpha=0.5),fedprox,0.4386,0.0034,0.507,0.0336,0.3891,0.0231,0.6647,0.0114,3,0.7373,0.4075

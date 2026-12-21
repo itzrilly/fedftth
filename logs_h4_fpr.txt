@@ -1,0 +1,29 @@
+  graine 0 terminee en 150s
+  graine 1 terminee en 151s
+  graine 2 terminee en 145s
+  graine 3 terminee en 149s
+  graine 4 terminee en 155s
+
+>>> results/tableau_h4_fpr_egal.csv
+ fpr_vise   configuration  precision  rappel     f1  auc_roc  taux_faux_positifs  delai_moyen  taux_detection_episodes  f1_moy_par_client  auc_moy_par_client
+     0.02 fedavg_dense_ae     0.4824  0.2852 0.3521   0.6535              0.0788      46.7450                   0.6725             0.2136              0.5877
+     0.02    seuils_fixes     0.3841  0.2570 0.3057   0.6209              0.1065     159.1200                   0.6868             0.2397              0.5649
+     0.05 fedavg_dense_ae     0.4408  0.3817 0.3999   0.6160              0.1248      42.6733                   0.7176             0.2403              0.5877
+     0.05    seuils_fixes     0.3744  0.3208 0.3405   0.6130              0.1376     134.9111                   0.7154             0.2522              0.5649
+     0.10 fedavg_dense_ae     0.3801  0.4767 0.4172   0.6415              0.2039      35.3915                   0.7473             0.2605              0.5877
+     0.10    seuils_fixes     0.3299  0.3587 0.3395   0.6248              0.1863     131.1944                   0.7154             0.2424              0.5649
+     0.15 fedavg_dense_ae     0.3333  0.5399 0.4100   0.6366              0.2874      23.5406                   0.7901             0.2647              0.5877
+     0.15    seuils_fixes     0.3292  0.3959 0.3571   0.6134              0.2147     130.4202                   0.7440             0.2440              0.5649
+     0.20 fedavg_dense_ae     0.2961  0.5826 0.3914   0.6332              0.3676      21.7127                   0.8198             0.2624              0.5877
+     0.20    seuils_fixes     0.2740  0.4175 0.3298   0.5965              0.2909     116.3641                   0.8044             0.2314              0.5649
+
+--- H4 a taux de faux positifs egal ---
+  FPR=0.02  obtenu fed=0.079 base=0.106 | delai +70.6%  rappel +2.8 points
+  FPR=0.05  obtenu fed=0.125 base=0.138 | delai +68.4%  rappel +6.1 points
+  FPR=0.10  obtenu fed=0.204 base=0.186 | delai +73.0%  rappel +11.8 points
+  FPR=0.15  obtenu fed=0.287 base=0.215 | delai +82.0%  rappel +14.4 points
+  FPR=0.20  obtenu fed=0.368 base=0.291 | delai +81.3%  rappel +16.5 points
+
+Rappel du critere (III.4.4) : reduction du delai d'au moins 20 %.
+A faux positifs egaux, le critere sur les fausses alertes n'a plus
+lieu d'etre : il est remplace par le gain en rappel a FPR identique.

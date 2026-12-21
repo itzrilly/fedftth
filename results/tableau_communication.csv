@@ -1,0 +1,4 @@
+modele,n_parametres,octets_par_round_par_noeud,ko_par_round_par_noeud,total_mo
+dense_ae,1352,10816.0,10.56,5.157
+lstm_ae,9897,79176.0,77.32,37.754
+remontee centralisee (reference),0,,,1.01
