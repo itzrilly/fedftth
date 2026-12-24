@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Projet ESP-IDF
+esp32/build/
+esp32/managed_components/
+esp32/sdkconfig.old
